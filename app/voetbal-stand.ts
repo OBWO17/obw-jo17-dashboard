@@ -1,7 +1,7 @@
-// Checked directly in the signed-in Voetbal.nl team stand on 28 November 2026.
-// Snapshot plus trainer-confirmed De Bataven–OBW 1–1 on 30 November; updated 1 December 2026.
+// Checked directly in the signed-in Voetbal.nl team stand on 1 December 2026.
+// Verified snapshot including De Bataven–OBW 1–1 on 30 November.
 export const standSource='https://www.voetbal.nl/team/T47549040/stand';
-export const standCheckedOn='28 november 2026';
+export const standCheckedOn='1 december 2026';
 export const voetbalStandRows:(string|number)[][]=[
  ["AVW '66 O17-1 (disp)",5,5,0,0,15,24,5],
  ['SKV O17-1',6,4,0,2,12,15,8],
