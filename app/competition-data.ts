@@ -5,10 +5,12 @@ export const checkedOn='15 november 2026';
 export const phases=[{id:'1',name:'1e klasse Zwaluwen Jeugd (1e fase) 07',url:'https://www.obw.nl/857/5039/competitie/',rows:[['OBW O17-1',5,4,1,0,13,14,7],["GSV '38 O17-1JM",5,3,0,2,9,20,12],["DVC '26 O17-1",5,2,2,1,8,10,5],['Concordia-W O17-1',5,2,1,2,7,10,9],['Angerlo Vooruit O17-1',5,2,0,3,6,16,14],['DCS O17-2',5,0,0,5,0,3,26]]},{id:'2',name:'Hoofdklasse (2e fase) D',url:standSource,rows:voetbalStandRows}];
 type Fixture=[string,string,string,string,string,string];
 // date, opponent, home/away, OBW score first, kickoff, phase
-const fixtures:Fixture[]=[['2026-09-05','Concordia-W O17-1','Uit','3-0','','1'],['2026-09-12','DCS O17-2','Thuis','3-1','','1'],['2026-09-19',"GSV '38 O17-1JM",'Uit','4-3','','1'],['2026-09-26','Angerlo Vooruit O17-1','Uit','2-1','','1'],['2026-10-03',"DVC '26 O17-1",'Thuis','2-2','','1'],['2026-10-24','SKV O17-1','Uit','1-2','14:45','2'],['2026-10-31',"Blauw Geel '55 O17-1",'Thuis','2-2','','2'],['2026-11-07','DCS O17-1','Uit','2-1','12:00','2'],['2026-11-14','Woezik O17-1','Thuis','1-7','17:15','2'],['2026-11-21','Quick 1888 O17-1','Uit','6-0','13:45','2'],['2026-11-28','De Bataven O17-1','Uit','','13:30','2'],['2026-12-05',"AVW '66 O17-1",'Thuis','','12:00','2']];
+const fixtures:Fixture[]=[['2026-09-05','Concordia-W O17-1','Uit','3-0','','1'],['2026-09-12','DCS O17-2','Thuis','3-1','','1'],['2026-09-19',"GSV '38 O17-1JM",'Uit','4-3','','1'],['2026-09-26','Angerlo Vooruit O17-1','Uit','2-1','','1'],['2026-10-03',"DVC '26 O17-1",'Thuis','2-2','','1'],['2026-10-24','SKV O17-1','Uit','1-2','14:45','2'],['2026-10-31',"Blauw Geel '55 O17-1",'Thuis','2-2','','2'],['2026-11-07','DCS O17-1','Uit','2-1','12:00','2'],['2026-11-14','Woezik O17-1','Thuis','1-7','17:15','2'],['2026-11-21','Quick 1888 O17-1','Uit','6-0','13:45','2'],['2026-11-28','De Bataven O17-1','Uit','1-1','20:00','2'],['2026-12-05',"AVW '66 O17-1",'Thuis','','12:00','2']];
 // Goal allocations transcribed from the trainer's seven Voetbal.nl screenshots.
 // Store the existing dashboard display names, without expanding player profiles.
 const confirmedScorers:Record<string,[number,string,number?][]>={
+ '2026-11-28':[[12,'Joep']],
+ '2026-11-30':[[12,'Joep']],
  '2026-09-05':[[7,'Luuk'],[16,'Dustin'],[3,'Koen']],
  '2026-09-12':[[9,'Finn'],[4,'Jip'],[10,'Jurre']],
  '2026-09-19':[[4,'Jip'],[9,'Finn'],[15,'Tim'],[11,'Chris']],
@@ -31,5 +33,5 @@ export const cupMatches=[{id:'obw-cup-20261212-sml',date:'2026-12-12',opponent:'
 
 /** Apply confirmed results and trainer-supplied scorers, including the DOVO report correction, to older saved data. */
 export function applyVerifiedMatchUpdates<T extends {date:string;opponent:string}>(matches:T[]):T[]{
- return applyVerifiedProgramme(matches).map(m=>m.date==='2026-10-17'&&/^DOVO\b/i.test(m.opponent)?{...m,score:'0-4',scoreScope:'Eindstand',goals:[]}:m.date==='2026-11-21'&&/^Quick 1888\b/i.test(m.opponent)?{...m,score:'6-0',scoreScope:'Eindstand',goals:confirmedGoals('2026-11-21')}:m);
+ return applyVerifiedProgramme(matches).map(m=>m.date==='2026-10-17'&&/^DOVO\b/i.test(m.opponent)?{...m,score:'0-4',scoreScope:'Eindstand',goals:[]}:m.date==='2026-11-21'&&/^Quick 1888\b/i.test(m.opponent)?{...m,score:'6-0',scoreScope:'Eindstand',goals:confirmedGoals('2026-11-21')}:m.date==='2026-11-30'&&/^De Bataven\b/i.test(m.opponent)?{...m,score:'1-1',scoreScope:'Eindstand',goals:confirmedGoals('2026-11-30')}:m);
 }
