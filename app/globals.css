@@ -1441,3 +1441,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
 @media(max-width:760px){.sidebar nav button{min-height:44px}}
 
 .sidebar nav .sidebar-nav-item{display:block;width:100%}.sidebar nav .sidebar-nav-item>button{width:100%;text-align:left}
+
+/* Narrow-screen guardrails for fixture cards, navigation and scorer portraits. */
+@media(max-width:480px){
+ .team-homepage .obw-featured-match-top{flex-wrap:nowrap;align-items:flex-start}
+ .team-homepage .obw-featured-match-top>div{min-width:0}
+ .team-homepage .obw-featured-type{flex-shrink:0}
+ .team-homepage .featured-competition-name{overflow-wrap:anywhere}
+ .team-homepage .obw-featured-fixture{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}
+ .team-homepage .obw-featured-club{min-width:0}
+ .team-homepage .obw-featured-club strong{overflow-wrap:anywhere}
+ .team-homepage .team-home-scorers ol{grid-template-columns:1fr}
+ .team-homepage .team-home-scorers li{min-width:0}
+ .team-homepage .home-scorer-portraits{min-width:0;flex-wrap:wrap}
+ .team-homepage .home-stand-summary{align-items:flex-start;gap:8px}
+ .team-homepage .team-home-shortcuts>button span{min-width:0}
+ .team-homepage .team-home-shortcuts>button strong{overflow-wrap:anywhere}
+}
