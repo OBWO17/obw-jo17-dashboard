@@ -6,7 +6,7 @@ import {reportPreviews} from './match-reports';
 import {summaryEntries,useSummaryAvailability} from './match-summaries';
 import ShareSummary from './share-summary';
 import SummaryDuration from './summary-duration';
-function LatestClub({name}:{name:string}){const initials=name.replace(/\s+(JO|O)17.*$/i,'').split(/\s+/).filter(w=>/[a-z]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();return <div className="latest-match-team"><span className="latest-match-clubmark" aria-hidden="true">{name==='OBW O17-1'?<img src="/clubs/obw.png" alt="" width={48} height={48}/>:initials}</span><strong>{name}</strong></div>}
+function LatestClub({name}:{name:string}){const initials=name.replace(/\s+(JO|O)17.*$/i,'').split(/\s+/).filter(w=>/[a-z]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();const logo=[[/^obw/i,'obw.png'],[/^avw/i,'avw66.png'],[/^sml/i,'sml.png'],[/^de bataven/i,'de-bataven.png'],[/^dcs/i,'dcs.jpg'],[/^blauw geel/i,'blauw-geel.jpg']].find(([pattern])=>(pattern as RegExp).test(name))?.[1] as string|undefined;return <div className="latest-match-team"><span className="latest-match-clubmark" aria-hidden="true">{logo?<img src={'/clubs/'+logo} alt="" width={48} height={48}/>:initials}</span><strong>{name}</strong></div>}
 export default function LatestMatch({match,onMatch,onReport}:{match:HomeMatch;onMatch:(m:HomeMatch)=>void;onReport:(id:string)=>void}){
  const available=useSummaryAvailability();
  const report=reportPreviews.find(r=>r.date===match.date);
