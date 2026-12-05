@@ -1353,3 +1353,40 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
  .team-homepage .team-home-shortcuts small{font-size:12px}
  .team-homepage .home-scorer-portraits img{width:42px;height:42px}
 }
+
+/* Stronger match hierarchy and club-colour scorer podium. */
+.team-homepage .obw-featured-match{background:#12376e;padding:24px 28px}
+.team-homepage .obw-featured-match-top{align-items:flex-start}
+.team-homepage .obw-featured-kicker{font-size:12px;letter-spacing:1px;color:#ffe36a}
+.team-homepage .obw-featured-match h2{font-size:30px}
+.team-homepage .featured-competition-name{color:#d9e7fc;font-size:15px;margin:9px 0 0;line-height:1.5}
+.team-homepage .obw-featured-type{background:#ffe156;color:#102f65;border:0;border-radius:8px;font-size:13px;font-weight:850;padding:10px 15px}
+.team-homepage .obw-featured-fixture{max-width:780px;width:100%;margin:0 auto;padding:24px 0;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)}
+.team-homepage .obw-featured-versus>span{display:none}
+.team-homepage .obw-featured-versus>strong{font-size:34px;color:#abc2e5}
+.team-homepage .obw-featured-club{gap:12px}
+.team-homepage .obw-featured-club-logo{width:72px;height:72px;border-radius:14px}
+.team-homepage .obw-featured-bottom{border-top:1px solid #ffffff26;padding-top:18px}
+.team-homepage .team-home-scorers{background:#edf3fc;border-top-color:#194f98}
+.team-homepage .team-home-scorers li{position:relative;background:linear-gradient(125deg,#133a77,#1d5197);color:white;border:1px solid #255591;border-top:4px solid #d5b14c;min-height:144px;padding:22px;box-shadow:0 6px 16px #163d7412}
+.team-homepage .team-home-scorers li:nth-child(2){background:#173d76;border-top-color:#c3cede}
+.team-homepage .team-home-scorers li:nth-child(3){background:#143366;border-top-color:#cd9f77}
+.team-homepage .team-home-scorers li>strong{color:#fff;font-size:19px}
+.team-homepage .team-home-scorers li>b{color:#ffe168;font-size:34px}
+.team-homepage .team-home-scorers li>b small{color:#e0eafa;font-size:13px;font-weight:500}
+.team-homepage .home-scorer-rank{background:#ffe168;color:#103368;border:2px solid #fff3ad}
+.team-homepage .team-home-scorers li:nth-child(2) .home-scorer-rank{background:#e2e8f1;border-color:#fff;color:#284264}
+.team-homepage .team-home-scorers li:nth-child(3) .home-scorer-rank{background:#dfb792;border-color:#f5dbc4;color:#51351e}
+.team-homepage .home-scorer-tie,.team-homepage .home-scorer-tie button{color:#e1eafd}
+.team-homepage .home-scorer-more{background:#edf3fd;color:#183e7a;border:2px solid white}
+@media(max-width:700px){
+ .team-homepage .obw-featured-match{padding:21px 17px}
+ .team-homepage .obw-featured-match-top{gap:14px;flex-wrap:wrap}
+ .team-homepage .obw-featured-match h2{font-size:25px}
+ .team-homepage .featured-competition-name{font-size:14px}
+ .team-homepage .obw-featured-type{padding:7px 10px;font-size:12px}
+ .team-homepage .obw-featured-fixture{grid-template-columns:minmax(0,1fr) 45px minmax(0,1fr);gap:8px}
+ .team-homepage .obw-featured-club-logo{width:62px;height:62px}
+ .team-homepage .obw-featured-versus>strong{font-size:25px}
+ .team-homepage .team-home-scorers li{padding:18px;min-height:132px}
+}
