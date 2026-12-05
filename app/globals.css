@@ -1417,3 +1417,25 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
  .team-homepage .obw-featured-versus>strong{font-size:30px}
  .team-homepage .featured-central-date{font-size:12px;margin-top:9px}
 }
+
+/* Compact, grouped desktop navigation shared by both roles. */
+.sidebar{scrollbar-width:thin;scrollbar-color:#bdcbe0 transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#bdcbe0;border-radius:8px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar .brand{position:relative;padding-bottom:22px;border-bottom:3px solid #f1d34b}
+.sidebar .brand:after{content:'';position:absolute;bottom:-3px;left:0;width:54px;height:3px;background:#1a4a91}
+.sidebar .season{margin-block:18px 14px;padding:12px 14px;border-radius:10px;background:#f6f8fc;border-color:#e0e7f1}
+.sidebar .navlabel{display:none}
+.sidebar nav{display:flex;flex-direction:column;gap:4px}
+.sidebar nav .sidebar-group-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#6b7b92;padding:18px 14px 6px}
+.sidebar nav .sidebar-group-label:first-child{padding-top:6px}
+.sidebar nav button{position:relative;min-height:44px;padding:11px 14px;margin:0;border-radius:9px;font-size:14px;gap:12px;line-height:1.35}
+.sidebar nav button svg{width:19px;height:19px;flex-shrink:0}
+.sidebar nav button.active{background:#eaf1fc;color:#153f83;font-weight:800;box-shadow:none}
+.sidebar nav button.active:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#1b4e99}
+.sidebar nav button .navdot{display:none}
+.sidebar nav button:hover:not(.active){background:#f3f6fb;color:#153f83}
+.sidebar .sidebar-bottom{margin-top:20px;padding-top:16px;border-top:1px solid #e1e8f2}
+.sidebar .team-note{padding:14px;background:#f5f8fc;border-radius:10px}
+@media(max-width:760px){.sidebar nav button{min-height:44px}}
