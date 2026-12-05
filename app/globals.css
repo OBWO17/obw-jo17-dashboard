@@ -1294,3 +1294,62 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
  .latest-match-story-label{font-size:10px}
  .latest-match-story-panel .latest-match-actions :is(a,button){flex:1;font-size:12px;padding-inline:10px;white-space:nowrap}
 }
+
+/* Homepage refinement: consistent rhythm and quieter supporting sections. */
+.team-homepage{display:flex;flex-direction:column;gap:28px}
+.team-homepage>section,.team-homepage>.team-home-footer{margin-block:0}
+.team-homepage .home-reports-discovery{padding:26px;border-radius:20px;border:1px solid #dbe5f3;border-top:3px solid #efd047;background:#f2f6fc;box-shadow:none}
+.team-homepage .home-reports-heading{margin-bottom:20px}
+.team-homepage .home-reports-heading h2{margin:8px 0 10px;letter-spacing:-.5px}
+.team-homepage .home-reports-heading p{margin:0;max-width:760px;line-height:1.6}
+.team-homepage .home-section-footer{margin-top:22px}
+.team-homepage .team-home-view-all{min-height:44px;padding:12px 22px;border-radius:11px;box-shadow:0 3px 9px #143d7b14}
+.team-homepage .team-home-stand{background:#fff}
+.team-homepage .home-stand-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.team-homepage .home-stand-summary strong{background:#123d7c;color:white;border-radius:9px;padding:9px 13px;font-size:16px}
+.team-homepage .home-stand-summary span{font-size:15px}
+.team-homepage .team-home-table-scroll tbody tr.home-stand-obw{background:#fff4bc}
+.team-homepage .team-home-table-scroll :is(th,td){padding-block:13px}
+.team-homepage .team-home-season{background:#f7f9fd;border-top-color:#cddbf0}
+.team-homepage .team-home-season-card{border-radius:14px;box-shadow:none;padding:20px;background:#fff}
+.team-homepage .team-home-season-card:first-child{background:#fff9e2}
+.team-homepage .team-home-scorers{background:#fff}
+.team-homepage .team-home-scorers ol{gap:14px}
+.team-homepage .team-home-scorers li{border-radius:14px;background:#f7f9fd;padding:18px;box-shadow:none;min-height:114px}
+.team-homepage .home-scorer-portraits img{border:3px solid white;box-shadow:0 2px 6px #163c7b18}
+.team-homepage .match-reports-grid{gap:18px}
+.team-homepage .match-reports-grid>a,.team-homepage .summary-card{border-radius:15px;box-shadow:0 5px 16px #163d7410;overflow:hidden;border:1px solid #dce5f2}
+.team-homepage .report-cover{padding:22px;min-height:132px}
+.team-homepage .report-body{padding:22px}
+.team-homepage .team-home-videos{background:#f2f6fc}
+.team-homepage .obw-featured-match{border-radius:20px;padding:26px 30px;background:linear-gradient(115deg,#102f64,#194987);border-top-width:4px;box-shadow:0 5px 20px #163d7412}
+.team-homepage .obw-featured-match h2{font-size:clamp(23px,2.4vw,30px);margin:8px 0 0}
+.team-homepage .obw-featured-fixture{padding-block:20px;gap:20px}
+.team-homepage .obw-featured-club-logo{width:80px;height:80px;border-radius:18px}
+.team-homepage .obw-featured-club-logo img{max-width:60px;max-height:62px;object-fit:contain}
+.team-homepage .obw-featured-club strong{font-size:19px}
+.team-homepage .obw-featured-versus>strong{font-size:42px}
+.team-homepage .obw-featured-bottom{padding-top:18px}
+.team-homepage .latest-match{border-radius:20px;box-shadow:0 5px 20px #163d7410}
+.team-homepage .latest-match-copy{padding:26px}
+.team-homepage .latest-match-scoreboard{box-shadow:none}
+.team-homepage .home-quicklinks h2{font-size:18px;font-weight:750;margin:0 0 14px}
+.team-homepage .team-home-shortcuts{margin:0;gap:14px}
+.team-homepage .team-home-shortcuts>button{padding:19px;min-height:96px;border-radius:14px;box-shadow:0 4px 14px #143d7b10}
+.team-homepage .team-home-shortcuts>button>svg:last-child{display:none}
+.team-homepage .team-home-footer{border-top:1px solid #dae4f1;padding-top:24px}
+@media(max-width:760px){
+ .team-homepage{gap:22px}
+ .team-homepage .home-reports-discovery{padding:20px 16px;border-radius:16px}
+ .team-homepage .obw-featured-match{padding:22px 18px}
+ .team-homepage .obw-featured-fixture{gap:10px}
+ .team-homepage .obw-featured-club-logo{width:64px;height:64px;border-radius:14px}
+ .team-homepage .obw-featured-club-logo img{max-width:48px;max-height:50px}
+ .team-homepage .obw-featured-club strong{font-size:14px;overflow-wrap:anywhere}
+ .team-homepage .obw-featured-versus>strong{font-size:32px}
+ .team-homepage .latest-match-copy{padding:20px 16px}
+ .team-homepage .team-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team-homepage .team-home-shortcuts>button{padding:16px;min-width:0}
+ .team-homepage .team-home-shortcuts small{font-size:12px}
+ .team-homepage .home-scorer-portraits img{width:42px;height:42px}
+}
