@@ -1439,3 +1439,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
 .sidebar .sidebar-bottom{margin-top:20px;padding-top:16px;border-top:1px solid #e1e8f2}
 .sidebar .team-note{padding:14px;background:#f5f8fc;border-radius:10px}
 @media(max-width:760px){.sidebar nav button{min-height:44px}}
+
+.sidebar nav .sidebar-nav-item{display:block;width:100%}.sidebar nav .sidebar-nav-item>button{width:100%;text-align:left}
