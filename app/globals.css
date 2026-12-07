@@ -1458,3 +1458,21 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
  .team-homepage .team-home-shortcuts>button span{min-width:0}
  .team-homepage .team-home-shortcuts>button strong{overflow-wrap:anywhere}
 }
+
+/* Election instructions are editorial content, not a warning. */
+.goal-election .goal-how-it-works{background:#fff;border:1px solid #dce5f2;border-radius:14px;padding:20px 22px;margin:20px 0}
+.goal-how-it-works h3{display:flex;align-items:center;gap:8px;font-size:15px;color:#244a7f;margin:0 0 16px;font-weight:750}
+.goal-how-it-works h3 svg{color:#4971a7;flex-shrink:0}
+.goal-election-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.goal-election-steps>div+div{border-left:1px solid #e4ebf5;padding-left:22px}
+.goal-election-steps strong{display:block;color:#193e79;font-size:14px;margin-bottom:7px}
+.goal-election-steps p{color:#53677f;font-size:13px;line-height:1.65;margin:0}
+.goal-election .goal-state{background:#e5eefc;border:1px solid #cadbf5;color:#204e90;border-radius:20px;font-weight:750}
+.goal-election .goal-candidate{border:1px solid #dce5f2;border-radius:14px;box-shadow:0 3px 12px #163c7410}
+.goal-election .goal-chosen{border:2px solid #235aa5;box-shadow:0 0 0 3px #235aa512}
+.goal-election .goal-chosen .goal-candidate-copy{background:#f1f6ff}
+.goal-election .goal-chosen .goal-secondary{background:#e1edff;border:1px solid #b5cbed;color:#174986;opacity:1;font-weight:800}
+.goal-election .goal-candidate-copy>button{min-height:44px;border-radius:9px}
+.goal-election .goal-notice{background:#f3f6fb;border:1px solid #d6e1ef;color:#304e76}
+.goal-election .goal-notice[role=alert]{border-left:3px solid #b84646}
+@media(max-width:700px){.goal-election-steps{grid-template-columns:1fr;gap:16px}.goal-election-steps>div+div{border-left:0;border-top:1px solid #e4ebf5;padding:16px 0 0}.goal-election .goal-how-it-works{padding:18px}.goal-election-steps p{font-size:14px}}
