@@ -1495,3 +1495,36 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
  .development .development-milestones{gap:12px}
  .development .development-milestones>div{padding:19px}
 }
+
+
+/* Homepage season story: three connected stages with aligned details. */
+.team-homepage .team-home-season{background:#edf3fc;border-top:3px solid #e8ca44}
+.team-homepage .team-home-season-grid{gap:16px}
+.team-homepage .team-home-season-card.season-story{display:flex;flex-direction:column;gap:22px;min-height:250px;padding:24px;border:1px solid #d6e2f2;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(18,55,111,.04)}
+.season-story-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.season-story-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:48px;height:48px;border-radius:14px;background:#edf3fe;color:#194b98}
+.season-story-champion .season-story-icon{background:#fff3bf;color:#8c6500}
+.season-story-status{border-radius:100px;padding:7px 11px;background:#f0f4fb;color:#45618b;font-size:11px;font-weight:750;line-height:1.2;white-space:nowrap}
+.season-story-copy{display:flex;flex-direction:column;gap:9px;flex:1}
+.season-story-label{font-size:10px;font-weight:850;letter-spacing:1.1px;line-height:1.5;color:#58729b}
+.season-story-copy h3{margin:0;color:#123f87;font-size:clamp(23px,2vw,29px);font-weight:850;line-height:1.2;letter-spacing:-.4px}
+.team-homepage .season-story-copy p{margin:0;color:#526887;font-size:14px;line-height:1.55}
+.season-story-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:47px;border-top:1px solid #e4ebf6;padding-top:16px;color:#526887;font-size:13px}
+.season-story-footer>strong{display:flex;align-items:baseline;gap:7px;color:#123f87;font-size:23px}
+.season-story-footer>strong small{font-size:12px;font-weight:600}
+.season-story-footer b{color:#123f87;font-size:16px}
+.season-story-match{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#edf3fe;color:#194b98}
+.season-story-match:hover{background:#dae6fb}
+.team-homepage .team-home-season-card.season-story-league{background:linear-gradient(135deg,#123b7e,#194d99);border-color:#194d99}
+.season-story-league .season-story-icon{background:rgba(255,255,255,.12);color:#ffdc4a}
+.season-story-league .season-story-status{background:rgba(255,255,255,.12);color:#eaf1ff}
+.season-story-league .season-story-label{color:#ffdc4a}
+.season-story-league .season-story-copy h3,.season-story-league .season-story-footer b{color:#fff}
+.team-homepage .season-story-league .season-story-copy p,.season-story-league .season-story-footer{color:#dae6fc}
+.season-story-league .season-story-footer{border-color:rgba(255,255,255,.18)}
+.team-home-season .team-home-view-all{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+@media(max-width:760px){
+ .team-homepage .team-home-season-card.season-story{min-height:0;padding:20px;gap:18px}
+ .season-story-copy h3{font-size:25px}
+ .season-story-footer{padding-top:14px}
+}
