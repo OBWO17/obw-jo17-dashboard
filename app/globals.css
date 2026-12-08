@@ -1476,3 +1476,22 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
 .goal-election .goal-notice{background:#f3f6fb;border:1px solid #d6e1ef;color:#304e76}
 .goal-election .goal-notice[role=alert]{border-left:3px solid #b84646}
 @media(max-width:700px){.goal-election-steps{grid-template-columns:1fr;gap:16px}.goal-election-steps>div+div{border-left:0;border-top:1px solid #e4ebf5;padding:16px 0 0}.goal-election .goal-how-it-works{padding:18px}.goal-election-steps p{font-size:14px}}
+
+
+/* Teamontwikkeling: readable hierarchy and a wider content column. */
+.development{width:100%;max-width:1200px}
+.main:has(.development) .page-heading{max-width:1200px}
+.main:has(.development) .page-heading h1{font-size:clamp(28px,2.6vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.7px;color:#123f87;margin-bottom:12px}
+.main:has(.development) .page-heading p{font-size:14px;color:#60718a}
+.development>.section-heading{margin-bottom:22px}
+.development>.section-heading h2{font-size:clamp(23px,2.1vw,28px);line-height:1.25;font-weight:800;color:#123f87;margin:8px 0 10px}
+.development>.section-heading p{max-width:80ch;font-size:15px;line-height:1.65;color:#526887}
+.development .development-milestones{gap:16px;margin:22px 0}
+.development .development-milestones>div{padding:22px;gap:10px}
+.development .development-milestones strong{font-size:17px;line-height:1.35}
+.development .development-milestones small{font-size:14px;line-height:1.65}
+@media(max-width:760px){
+ .development>.section-heading p{font-size:14px}
+ .development .development-milestones{gap:12px}
+ .development .development-milestones>div{padding:19px}
+}
