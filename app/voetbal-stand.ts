@@ -1,16 +1,26 @@
-// Verified against trainer-supplied Voetbal.nl screenshots on 5 December 2026.
+// Verified against trainer-supplied Voetbal.nl screenshot on 9 December 2026.
 export const standSource='https://www.voetbal.nl/team/T47549040/stand';
-export const standCheckedOn='5 december 2026';
+export const standCheckedOn='9 december 2026';
 export const voetbalStandRows:(string|number)[][]=[
  [
   "AVW '66 O17-1 (disp)",
-  6,
-  6,
+  7,
+  7,
   0,
   0,
-  18,
-  30,
-  7
+  21,
+  34,
+  9
+ ],
+ [
+  "SKV O17-1",
+  7,
+  5,
+  0,
+  2,
+  15,
+  23,
+  8
  ],
  [
   "De Bataven O17-1",
@@ -21,16 +31,6 @@ export const voetbalStandRows:(string|number)[][]=[
   13,
   18,
   9
- ],
- [
-  "SKV O17-1",
-  6,
-  4,
-  0,
-  2,
-  12,
-  15,
-  8
  ],
  [
   "Woezik O17-1",
@@ -74,12 +74,12 @@ export const voetbalStandRows:(string|number)[][]=[
  ],
  [
   "Quick 1888 O17-1",
-  4,
+  6,
   1,
   0,
-  3,
-  3,
   5,
-  22
+  3,
+  7,
+  34
  ]
 ];
