@@ -56,7 +56,7 @@ export default function Home({userId,role}:{userId:string;role:'admin'|'viewer'}
  {tab==='Staf'&&<TeamStaff standalone/>}
  {tab==='Sponsoren'&&<Sponsors/>}
  {tab==='Videobibliotheek'&&<MediaLibrary clips={data.clips} matches={data.matches} onChange={clips=>save({...data,clips})}/>}
- {tab==='Competitie'&&<CompetitionBoard/>}
+ {tab==='Competitie'&&<CompetitionBoard matches={data.matches}/>}
  {tab==='Topscorers'&&<GoalScorers matches={data.matches} onOpen={id=>{setEditMatch(data.matches.find(m=>m.id===id)||null);setModal('Wedstrijd')}}/>}
  {tab==='Videomontage'&&<VideoWorkspace/>}
  {tab==='Wedstrijdverslagen'&&<MatchReports selectedId={reportId}/>} {tab==='Samenvattingen'&&<><MatchSummaries privatePlayback/><p><a className="primary" href="/beheer/samenvattingen">Samenvatting plaatsen</a></p></>}
