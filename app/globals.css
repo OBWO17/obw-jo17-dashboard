@@ -1581,3 +1581,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-vi
 .competition-cup-fixture{display:flex;align-items:center;gap:22px;padding:22px;margin:12px 0 24px;border:1px solid #d7e3f2;border-left:4px solid #25956b;border-radius:14px;background:#fff;color:#163f80;text-decoration:none}
 .competition-cup-date{font-size:13px;font-weight:750}.competition-cup-date small{display:block;color:#6b7f99;font-size:11px;font-weight:500;margin-top:6px}.competition-cup-fixture>strong{flex:1;font-size:16px}.competition-cup-fixture>b{font-size:28px;white-space:nowrap}.competition-cup-fixture:hover{background:#f5f8fe}
 @media(max-width:850px){.obw-competition-page .phase-cards{grid-template-columns:1fr}.competition-cup-fixture{gap:12px;flex-wrap:wrap;padding:18px}.competition-cup-date{width:100%}.competition-cup-fixture>strong{font-size:14px}.competition-cup-fixture>b{font-size:24px}}
+
+/* Clear distinction between friendlies and the competition restart. */
+.winter-agenda-match .winter-agenda-kind{background:#1b4c91;color:#fff;border-color:#1b4c91;font-size:11px;padding:7px 10px}
+.winter-agenda-match .winter-agenda-eyebrow{color:#315f9b}
+.winter-match-own,.winter-match-opponent{display:block}.winter-match-own{font-size:15px;margin-bottom:3px}.winter-match-opponent{font-size:18px;line-height:1.4}
+.winter-phase-start{display:flex;align-items:center;gap:18px;margin-top:18px;padding:19px 22px;background:#173f7b;color:#fff;border-radius:15px}
+.winter-phase-date{display:flex;align-items:center;gap:10px;padding-right:20px;border-right:1px solid #ffffff30;flex:none}.winter-phase-date>b{font-size:34px;font-weight:850;line-height:1;color:#ffe17a}.winter-phase-date>span{font-size:12px;letter-spacing:1px;font-weight:800}.winter-phase-date small{display:block;font-size:8px;color:#c5d8f4;margin-top:4px}
+.winter-phase-start .winter-agenda-eyebrow{color:#bfd2ef}.winter-phase-start strong{display:block;font-size:19px;font-weight:800;margin:6px 0}.winter-phase-start p{font-size:13px;color:#d9e6f8;line-height:1.6;margin:0}
+@media(max-width:760px){.winter-phase-start{align-items:flex-start;padding:18px 16px;gap:14px}.winter-phase-date{padding-right:14px}.winter-phase-start strong{font-size:17px}.winter-match-opponent{font-size:19px}.winter-agenda-match .winter-agenda-kind{font-size:10px}}
