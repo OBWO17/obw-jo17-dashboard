@@ -50,3 +50,23 @@ export function validateStaffPayload(kind:unknown,id:unknown,input:unknown,today
  if(p.finalized&&p.date>today)return 'Een toekomstige wedstrijd kan alleen als concept worden opgeslagen.';
  return calculateMinutes(input as MatchPlan).errors[0]||null;
 }
+
+/** Team immediately BEFORE a minute's substitutions. An edited block never applies to itself. */
+export function substitutionState(plan:MatchPlan,minute:number,editingId:string|null=null){
+ const prefix=plan.blocks.filter(b=>b.id!==editingId&&b.minute<minute);
+ const result=calculateMinutes({...plan,blocks:prefix,finalized:false});
+ const errors=[...result.errors];
+ if(!Number.isInteger(minute)||minute<0||minute>plan.duration)errors.push('Kies een wisselminuut binnen de wedstrijdduur.');
+ const active=new Set(result.onField);
+ const eligible=plan.players.filter(p=>plan.roles[p.id]==='basis'||plan.roles[p.id]==='bank');
+ return {field:eligible.filter(p=>active.has(p.id)),bench:eligible.filter(p=>!active.has(p.id)),errors:[...new Set(errors)]};
+}
+export function substitutionOptions(state:ReturnType<typeof substitutionState>,pairs:Swap[],index:number,key:'out'|'in'){
+ const chosen=new Set(pairs.filter((_,i)=>i!==index).map(p=>p[key]).filter(Boolean));
+ return (key==='out'?state.field:state.bench).filter(p=>!chosen.has(p.id));
+}
+/** Clear only pending selections that no longer fit the selected minute; saved blocks stay untouched. */
+export function normalizePendingSwaps(state:ReturnType<typeof substitutionState>,pairs:Swap[]):Swap[]{
+ const field=new Set(state.field.map(p=>p.id)),bench=new Set(state.bench.map(p=>p.id)),outs=new Set<string>(),ins=new Set<string>();
+ return pairs.map(p=>{const out=field.has(p.out)&&!outs.has(p.out)?p.out:'';const into=bench.has(p.in)&&!ins.has(p.in)?p.in:'';if(out)outs.add(out);if(into)ins.add(into);return {out,in:into}});
+}

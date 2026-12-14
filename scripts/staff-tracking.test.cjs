@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(m,p)=>m._compile(ts.transpileModule(fs.readFileSync(p,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2020}}).outputText,p);
-const {calculateMinutes,validateStaffPayload,trainingDates,attendanceTotals}=require('../lib/staff-tracking.ts');
+const {calculateMinutes,validateStaffPayload,trainingDates,attendanceTotals,substitutionState,substitutionOptions,normalizePendingSwaps}=require('../lib/staff-tracking.ts');
 const players=Array.from({length:16},(_,i)=>({id:'obw-player-'+(i+1),name:i===15?'Coen':'Speler '+(i+1),number:String(i+1)}));
 const roles=Object.fromEntries(players.map((p,i)=>[p.id,i<11?'basis':'bank']));
 const swap=(out,into)=>({out:'obw-player-'+out,in:'obw-player-'+into});
@@ -22,6 +22,22 @@ assert.equal(validateStaffPayload('match','sml',injured,'2026-12-14'),null);
 assert.equal(calculateMinutes(injured).rows.find(p=>p.id==='obw-player-15').minutes,0);
 assert.equal(calculateMinutes(injured).rows.find(p=>p.id==='obw-player-15').role,'geblesseerd');
 assert(calculateMinutes({...injured,blocks:[{id:'injury-test',minute:20,swaps:[swap(1,15)]}]}).errors.length);
+// Time-aware field/bench lists, block editing and duplicate selection protection.
+const at0=substitutionState(plan,0);assert.equal(at0.field.length,11);assert.equal(at0.bench.length,5);
+const before20=substitutionState(plan,20);assert(before20.bench.some(p=>p.name==='Coen'));
+const at21=substitutionState(plan,21);assert(at21.field.some(p=>p.name==='Coen'));assert(!at21.bench.some(p=>p.name==='Coen'));
+const at60=substitutionState(plan,60);assert(at60.field.some(p=>p.name==='Coen'));
+const at61=substitutionState(plan,61);assert(at61.bench.some(p=>p.name==='Coen'));
+assert(substitutionState(plan,20,'one').bench.some(p=>p.name==='Coen'));
+assert(substitutionState(plan,70,'one').errors.length>0); // deleting an earlier block exposes later conflicts
+assert(!substitutionState(injured,20).bench.some(p=>p.id==='obw-player-15'));
+const pairs=[swap(1,16),{out:'',in:''}];
+assert(!substitutionOptions(before20,pairs,1,'in').some(p=>p.name==='Coen'));
+assert(substitutionOptions(before20,pairs,0,'in').some(p=>p.name==='Coen'));
+assert(!substitutionOptions(before20,pairs,1,'out').some(p=>p.id==='obw-player-1'));
+assert.deepEqual(normalizePendingSwaps(at21,[swap(1,16)]),[{out:'',in:''}]);
+assert.deepEqual(normalizePendingSwaps(before20,[swap(1,16),swap(1,16)]),[swap(1,16),{out:'',in:''}]);
+assert(substitutionState(plan,81).errors.length>0);
 // Test API role checks and optimistic version protection with an isolated in-memory client.
 const Module=require('node:module'),original=Module._load;let member=null;const data=new Map();
 const client={from(table){assert.equal(table,'staff_records');let value,mode,conditions=[];const q={select(){return q},order(){return Promise.resolve({data:[...data.values()],error:null})},insert(v){value=v;mode='insert';return q},update(v){value=v;mode='update';return q},eq(k,v){conditions.push([k,v]);return q},single(){return finish()},maybeSingle(){return finish()}};function finish(){const key=value.kind+':'+value.id,old=data.get(key);if(mode==='insert'&&old)return Promise.resolve({data:null,error:{code:'23505'}});if(mode==='update'&&(!old||conditions.some(([k,v])=>old[k]!==v)))return Promise.resolve({data:null,error:null});data.set(key,value);return Promise.resolve({data:value,error:null})}return q}};
