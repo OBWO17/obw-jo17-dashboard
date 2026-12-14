@@ -3,7 +3,7 @@ export type Absence='afgemeld'|'geblesseerd'|'ongeoorloofd';
 export type Training={date:string;cancelled:boolean;players:TrackingPlayer[];exceptions:Record<string,{status:Absence;note:string}>};
 export type Swap={out:string;in:string};
 export type SwitchBlock={id:string;minute:number;swaps:Swap[]};
-export type MatchPlan={matchId:string;date:string;opponent:string;kind:string;phase:string;duration:number;players:TrackingPlayer[];roles:Record<string,'basis'|'bank'|'afwezig'>;blocks:SwitchBlock[];finalized:boolean};
+export type MatchPlan={matchId:string;date:string;opponent:string;kind:string;phase:string;duration:number;players:TrackingPlayer[];roles:Record<string,'basis'|'bank'|'afwezig'|'geblesseerd'>;blocks:SwitchBlock[];finalized:boolean};
 export type StaffRow={kind:'training'|'match';id:string;payload:Training|MatchPlan;revision:number;updated_at?:string};
 export const trainingStart='2027-01-04',seasonEnd='2027-06-30';
 export function amsterdamToday(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'})}
@@ -22,7 +22,7 @@ export function calculateMinutes(plan:MatchPlan){
   if(moments.has(b.minute)){errors.push('Voeg wissels op dezelfde minuut samen in één wisselblok.');continue}moments.add(b.minute);
   const outs=b.swaps.map(s=>s.out),ins=b.swaps.map(s=>s.in);let valid=true;
   if(!outs.length||new Set(outs).size!==outs.length||new Set(ins).size!==ins.length){errors.push(`Minuut ${b.minute}: selecteer iedere speler maximaal één keer.`);valid=false}
-  for(const s of b.swaps){if(!ids.has(s.out)||!ids.has(s.in)||s.out===s.in){errors.push(`Minuut ${b.minute}: kies twee verschillende spelers.`);valid=false;continue}if(!on.has(s.out)){errors.push(`Minuut ${b.minute}: ${names.get(s.out)} staat niet in het veld.`);valid=false}if(on.has(s.in)||plan.roles[s.in]==='afwezig'){errors.push(`Minuut ${b.minute}: ${names.get(s.in)} kan niet invallen.`);valid=false}}
+  for(const s of b.swaps){if(!ids.has(s.out)||!ids.has(s.in)||s.out===s.in){errors.push(`Minuut ${b.minute}: kies twee verschillende spelers.`);valid=false;continue}if(!on.has(s.out)){errors.push(`Minuut ${b.minute}: ${names.get(s.out)} staat niet in het veld.`);valid=false}if(on.has(s.in)||['afwezig','geblesseerd'].includes(plan.roles[s.in])){errors.push(`Minuut ${b.minute}: ${names.get(s.in)} kan niet invallen.`);valid=false}}
   if(!valid)continue;
   for(const id of outs){const begin=entered.get(id)!;if(b.minute>begin)intervals[id].push([begin,b.minute]);on.delete(id);entered.delete(id)}
   for(const id of ins){on.add(id);entered.set(id,b.minute)}
@@ -45,7 +45,7 @@ export function validateStaffPayload(kind:unknown,id:unknown,input:unknown,today
   for(const [key,val] of Object.entries(p.exceptions)){const v=val as {status?:string;note?:string};if(!ids.has(key)||!v||!['afgemeld','geblesseerd','ongeoorloofd'].includes(v.status||'')||typeof v.note!=='string'||v.note.length>300)return 'Ongeldige afwezigheid.'}return null;
  }
  if(kind!=='match'||p.matchId!==id||typeof p.opponent!=='string'||p.opponent.length>180||typeof p.kind!=='string'||p.kind.length>40||typeof p.phase!=='string'||p.phase.length>10||typeof p.finalized!=='boolean')return 'Ongeldige wedstrijd.';
- if(!p.roles||typeof p.roles!=='object'||Array.isArray(p.roles)||Object.keys(p.roles).length!==players.length||Object.entries(p.roles).some(([k,v])=>!ids.has(k)||!['basis','bank','afwezig'].includes(String(v))))return 'Vul de wedstrijdselectie in.';
+ if(!p.roles||typeof p.roles!=='object'||Array.isArray(p.roles)||Object.keys(p.roles).length!==players.length||Object.entries(p.roles).some(([k,v])=>!ids.has(k)||!['basis','bank','afwezig','geblesseerd'].includes(String(v))))return 'Vul de wedstrijdselectie in.';
  if(!Array.isArray(p.blocks)||p.blocks.length>80||p.blocks.some(b=>!b||!idOk(b.id)||!Array.isArray(b.swaps)||b.swaps.length<1||b.swaps.length>11||b.swaps.some((s:Swap)=>!s||!idOk(s.out)||!idOk(s.in)))||new Set(p.blocks.map(b=>b.id)).size!==p.blocks.length)return 'Ongeldige wisselblokken.';
  if(p.finalized&&p.date>today)return 'Een toekomstige wedstrijd kan alleen als concept worden opgeslagen.';
  return calculateMinutes(input as MatchPlan).errors[0]||null;

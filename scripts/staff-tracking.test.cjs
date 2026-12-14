@@ -17,6 +17,11 @@ const dates=trainingDates('2027-01-04','2027-01-13');assert.deepEqual(dates,['20
 const sessions=dates.map(date=>({date,cancelled:date==='2027-01-06',players,exceptions:date==='2027-01-04'?{'obw-player-1':{status:'afgemeld',note:'Afgemeld'}}:{}}));
 let totals=attendanceTotals(players,sessions,'2027-01-11');assert.equal(totals[0].total,2);assert.equal(totals[0].excused,1);assert.equal(totals[0].present,1);assert.equal(totals[0].percent,50);assert.equal(totals[1].percent,100);assert.equal(attendanceTotals(players,sessions,'2026-12-14')[0].total,0);
 assert.equal(validateStaffPayload('training','2027-01-04',sessions[0]),null);assert(validateStaffPayload('training','2027-01-04',{...sessions[0],exceptions:{unknown:{status:'afgemeld',note:''}}}));
+const injured={...plan,roles:{...roles,'obw-player-15':'geblesseerd'}};
+assert.equal(validateStaffPayload('match','sml',injured,'2026-12-14'),null);
+assert.equal(calculateMinutes(injured).rows.find(p=>p.id==='obw-player-15').minutes,0);
+assert.equal(calculateMinutes(injured).rows.find(p=>p.id==='obw-player-15').role,'geblesseerd');
+assert(calculateMinutes({...injured,blocks:[{id:'injury-test',minute:20,swaps:[swap(1,15)]}]}).errors.length);
 // Test API role checks and optimistic version protection with an isolated in-memory client.
 const Module=require('node:module'),original=Module._load;let member=null;const data=new Map();
 const client={from(table){assert.equal(table,'staff_records');let value,mode,conditions=[];const q={select(){return q},order(){return Promise.resolve({data:[...data.values()],error:null})},insert(v){value=v;mode='insert';return q},update(v){value=v;mode='update';return q},eq(k,v){conditions.push([k,v]);return q},single(){return finish()},maybeSingle(){return finish()}};function finish(){const key=value.kind+':'+value.id,old=data.get(key);if(mode==='insert'&&old)return Promise.resolve({data:null,error:{code:'23505'}});if(mode==='update'&&(!old||conditions.some(([k,v])=>old[k]!==v)))return Promise.resolve({data:null,error:null});data.set(key,value);return Promise.resolve({data:value,error:null})}return q}};
